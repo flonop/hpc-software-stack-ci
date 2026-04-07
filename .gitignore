@@ -1,0 +1,7 @@
+reframe-env/
+stage/
+output/
+__pycache__/
+*.pyc
+reframe.log
+perflogs/
