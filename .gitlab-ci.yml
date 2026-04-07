@@ -1,0 +1,25 @@
+stages:
+  - generate
+  - test
+
+generate-pipeline:
+  stage: generate
+  tags:
+    - wr-cluster-login-runner
+  script:
+    - source ~/reframe-env/bin/activate
+    - reframe --config-file reframe/settings.py
+              --checkpath reframe/tests/
+              --system cluster:login
+              --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+  artifacts:
+    paths:
+      - pipeline.yml
+
+test-jobs:
+  stage: test
+  trigger:
+    include:
+      - artifact: pipeline.yml
+        job: generate-pipeline
+    strategy: depend
