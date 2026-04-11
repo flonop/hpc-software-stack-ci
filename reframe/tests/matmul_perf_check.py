@@ -7,7 +7,7 @@ class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):
     descr = 'numpy matrix multiply: performance threshold on large matrix'
     valid_systems = ['cluster:compute']   # compute only — login node is shared
     valid_prog_environs = ['gnu']
-    modules = ['py-numpy']
+    # modules = ['py-numpy']
     prerun_cmds = [
         'cat > matmul_perf.py << \'EOF\'',
         'import numpy as np',

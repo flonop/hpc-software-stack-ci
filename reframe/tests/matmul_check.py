@@ -6,7 +6,7 @@ class MatmulCorrectnessTest(rfm.RunOnlyRegressionTest):
     descr = 'numpy matrix multiply: correctness and BLAS sanity'
     valid_systems = ['cluster:login', 'cluster:compute']
     valid_prog_environs = ['gnu']
-    modules = ['py-numpy']
+    # modules = ['py-numpy']
     prerun_cmds = [
         'cat > matmul_test.py << \'EOF\'',
         'import numpy as np',

@@ -1,15 +1,18 @@
-import reframe as rfm
-import reframe.utility.sanity as sn
-
 @rfm.simple_test
 class MpiHelloTest(rfm.RegressionTest):
     descr = 'MPI: all ranks launch and reduce correctly'
     valid_systems = ['cluster:compute']
     valid_prog_environs = ['gnu']
-    modules = ['mpich/4.0.2-ogro7lx']
     num_tasks = 4
     build_system = 'SingleSource'
     sourcepath = 'mpi_test.c'
+
+    prebuild_cmds = [
+        'spack load mpich@5.0.0',
+    ]
+    prerun_cmds = [
+        'spack load mpich@5.0.0',
+    ]
 
     def __init__(self):
         self.build_system.cc = 'mpicc'

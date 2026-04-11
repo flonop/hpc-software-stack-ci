@@ -6,7 +6,6 @@ class PythonStackTest(rfm.RunOnlyRegressionTest):
     descr = 'Python stack: imports, numpy correctness, sklearn sanity'
     valid_systems = ['cluster:login', 'cluster:compute']
     valid_prog_environs = ['gnu']
-    modules = ['py-numpy', 'py-pandas', 'py-matplotlib', 'py-scikit-learn']
     prerun_cmds = [
         'cat > python_stack_test.py << \'EOF\'',
         'import numpy as np',

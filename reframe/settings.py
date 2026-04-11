@@ -3,8 +3,8 @@ site_configuration = {
     'systems': [{
         'name': 'cluster',
         'descr': 'Student HPC Cluster',
-        'hostnames': [r'cluster'],
-        'modules_system': 'tmod4',
+        'hostnames': [r'magny1'],
+        'modules_system': 'nomod',
         'partitions': [
             {
                 'name': 'login',
@@ -29,7 +29,6 @@ site_configuration = {
     	'cc': 'gcc',
     	'cxx': 'g++',
     	'ftn': 'gfortran',
-    	'modules': ['gcc/12.1.0-6g3vrkv'],
     }],
     'logging': [{
         'handlers': [{'type': 'file', 'name': 'reframe.log', 'level': 'debug'}]
