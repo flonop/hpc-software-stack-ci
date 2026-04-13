@@ -7,11 +7,18 @@ generate-pipeline:
   tags:
     - wr-cluster-login-runner
   script:
-    - source ~/reframe-env/bin/activate
-    - reframe --config-file reframe/settings.py
-              --checkpath reframe/tests/
-              --system cluster:login
-              --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+    - /home/ci-eigendorf/reframe-env/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system cluster:login --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+    - |
+      python3 - <<'EOF'
+      import yaml
+      with open('pipeline.yml') as f:
+          data = yaml.safe_load(f)
+      for job in data:
+          if isinstance(data[job], dict) and 'script' in data[job]:
+              data[job]['before_script'] = ['export PATH=/home/ci-eigendorf/reframe-env/bin:$PATH']
+      with open('pipeline.yml', 'w') as f:
+          yaml.dump(data, f)
+      EOF
   artifacts:
     paths:
       - pipeline.yml
