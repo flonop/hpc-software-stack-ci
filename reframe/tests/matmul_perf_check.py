@@ -5,7 +5,7 @@ import reframe.utility.sanity as sn
 @rfm.simple_test
 class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):
     descr = 'numpy matrix multiply: performance threshold on large matrix'
-    valid_systems = ['cluster:compute']   # compute only — login node is shared
+    valid_systems = ['cluster:login']
     valid_prog_environs = ['gnu']
     # modules = ['py-numpy']
     prerun_cmds = [

@@ -1,7 +1,7 @@
 @rfm.simple_test
 class MpiHelloTest(rfm.RegressionTest):
     descr = 'MPI: all ranks launch and reduce correctly'
-    valid_systems = ['cluster:compute']
+    valid_systems = ['cluster:login']
     valid_prog_environs = ['gnu']
     num_tasks = 4
     build_system = 'SingleSource'

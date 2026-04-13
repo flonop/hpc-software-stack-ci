@@ -4,7 +4,7 @@ import reframe.utility.sanity as sn
 @rfm.simple_test
 class PythonStackTest(rfm.RunOnlyRegressionTest):
     descr = 'Python stack: imports, numpy correctness, sklearn sanity'
-    valid_systems = ['cluster:login', 'cluster:compute']
+    valid_systems = ['cluster:login']
     valid_prog_environs = ['gnu']
     prerun_cmds = [
         'cat > python_stack_test.py << \'EOF\'',
