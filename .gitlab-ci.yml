@@ -1,6 +1,7 @@
 stages:
   - generate
   - test
+  - spack-test
 
 generate-pipeline:
   stage: generate
@@ -30,3 +31,18 @@ test-jobs:
       - artifact: pipeline.yml
         job: generate-pipeline
     strategy: depend
+
+spack-test:
+  stage: spack-test
+  tags:
+    - wr-cluster-login-runner
+  needs:
+    - test-jobs
+  script:
+    - spack test run --alias ci-test berkeley-db mpich python libxml2 perl sqlite || true
+    - spack test results ci-test | tee spack-test-results.txt
+    - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
+  artifacts:
+    paths:
+      - spack-test-results.txt
+    when: always
