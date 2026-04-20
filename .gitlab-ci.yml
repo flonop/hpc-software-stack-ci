@@ -39,6 +39,7 @@ spack-test:
   needs:
     - test-jobs
   script:
+    - spack test remove --yes ci-test || true
     - spack test run --alias ci-test berkeley-db mpich python libxml2 perl sqlite || true
     - spack test results ci-test | tee spack-test-results.txt
     - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
