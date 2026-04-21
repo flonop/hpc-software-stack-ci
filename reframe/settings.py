@@ -16,10 +16,10 @@ site_configuration = {
             {
                 'name': 'compute',
                 'descr': 'Compute nodes',
-                'scheduler': 'slurm',
+                'scheduler': 'local',
                 'launcher': 'mpirun',
                 'access': ['--partition=compute'],
-                'environs': ['gnu'],
+                'environs': ['gnu-mpi'],
                 'max_jobs': 4,
             }
         ]
@@ -29,6 +29,15 @@ site_configuration = {
     	'cc': 'gcc',
     	'cxx': 'g++',
     	'ftn': 'gfortran',
+    },
+    {
+        'name': 'gnu-mpi',
+        'cc': 'mpicc',
+        'cxx': 'mpicxx',
+        'prepare_cmds': [
+            'source /opt/spack/spack/share/spack/setup-env.sh',
+            'spack load mpich@5.0.0',
+        ],
     }],
     'logging': [{
         'handlers': [{'type': 'file', 'name': 'reframe.log', 'level': 'debug'}]

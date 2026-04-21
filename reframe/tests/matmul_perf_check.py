@@ -1,6 +1,5 @@
 import reframe as rfm
 import reframe.utility.sanity as sn
-import reframe.utility.sanity as sn
 
 @rfm.simple_test
 class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):

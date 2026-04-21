@@ -8,7 +8,7 @@ generate-pipeline:
   tags:
     - wr-cluster-login-runner
   script:
-    - /home/ci-eigendorf/reframe-env/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system cluster:login --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+    - /home/ci-eigendorf/reframe-env/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system cluster --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
     - |
       python3 - <<'EOF'
       import yaml
