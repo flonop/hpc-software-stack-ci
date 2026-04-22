@@ -17,6 +17,10 @@ generate-pipeline:
       for job in data:
           if isinstance(data[job], dict) and 'script' in data[job]:
               data[job]['before_script'] = ['export PATH=/home/ci-eigendorf/reframe-env/bin:$PATH']
+              data[job]['artifacts'] = {
+                  'paths': ['reframe.log'],
+                  'when': 'always'
+              }
       with open('pipeline.yml', 'w') as f:
           yaml.dump(data, f)
       EOF

@@ -2,13 +2,13 @@ import reframe as rfm
 import reframe.utility.sanity as sn
 
 @rfm.simple_test
-class MpiHelloTest(rfm.RegressionTest):
-    descr = 'MPI: all ranks launch and reduce correctly'
+class MpiTest(rfm.RegressionTest):
+    descr = 'e4s mpi suite'
     valid_systems = ['cluster:compute']
     valid_prog_environs = ['gnu-mpi']
-    num_tasks = 4
-    build_system = 'SingleSource'
-    sourcepath = 'mpi_test.c'
+    build_system = 'Make'
+    sourcesdir = 'src/e4s/mpich/'
+    executable = './run.sh'
 
     def __init__(self):
         self.build_system.cc = 'mpicc'
@@ -16,6 +16,7 @@ class MpiHelloTest(rfm.RegressionTest):
     @sanity_function
     def validate(self):
         return sn.all([
-            sn.assert_found(r'RANKS=4', self.stdout),
-            sn.assert_found(r'SUM_OK=1', self.stdout),
-        ])
+            sn.assert_found(r'PASSED', self.stdout),
+            sn.assert_not_found(r'FAILED', self.stdout),
+            sn.assert_eq(sn.count(sn.findall(r'PASSED', self.stdout)), 4),
+    ])
