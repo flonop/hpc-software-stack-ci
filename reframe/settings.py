@@ -37,6 +37,7 @@ site_configuration = {
         'prepare_cmds': [
             'source /opt/spack/spack/share/spack/setup-env.sh',
             'spack load mpich@5.0.0',
+            'spack load osu-micro-benchmarks',
         ],
     }],
     'logging': [{

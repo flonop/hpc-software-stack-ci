@@ -20,3 +20,28 @@ class MpiTest(rfm.RegressionTest):
             sn.assert_not_found(r'FAILED', self.stdout),
             sn.assert_eq(sn.count(sn.findall(r'PASSED', self.stdout)), 4),
     ])
+
+@rfm.simple_test
+class MpiLatencyTest(rfm.RunOnlyRegressionTest):
+    descr = 'MPI point-to-point latency (OSU)'
+    valid_systems = ['cluster:compute']
+    valid_prog_environs = ['gnu-mpi']
+    executable = 'osu_latency'
+    num_tasks = 2
+    num_tasks_per_node = 1
+
+    @sanity_function
+    def validate(self):
+        return sn.assert_found(r'# OSU MPI Latency Test', self.stdout)
+
+    @performance_function('us')
+    def latency(self):
+        return sn.extractsingle(
+            r'^1\s+(?P<lat>\S+)', self.stdout, 'lat', float
+        )
+
+    reference = {
+        'cluster:compute': {
+            'latency': (2.37, None, 0.20)  # 20 pecent tolerance to measured value
+        }
+    }
