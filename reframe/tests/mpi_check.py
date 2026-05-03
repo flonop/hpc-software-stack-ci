@@ -45,3 +45,29 @@ class MpiLatencyTest(rfm.RunOnlyRegressionTest):
             'latency': (2.37, None, 0.20)  # 20 pecent tolerance to measured value
         }
     }
+
+@rfm.simple_test
+class MpiBandwidthTest(rfm.RunOnlyRegressionTest):
+    descr = 'MPI point-to-point bandwidth (OSU)'
+    valid_systems = ['cluster:compute']
+    valid_prog_environs = ['gnu-mpi']
+    executable = 'osu_bw'
+    num_tasks = 2
+    num_tasks_per_node = 1
+
+    @sanity_function
+    def validate(self):
+        return sn.assert_found(r'# OSU MPI Bandwidth Test', self.stdout)
+
+    @performance_function('MB/s')
+    def bandwidth(self):
+        # peak at 65536 bytes
+        return sn.extractsingle(
+            r'^65536\s+(?P<bw>\S+)', self.stdout, 'bw', float
+        )
+
+    reference = {
+        'cluster:compute': {
+            'bandwidth': (3575.44, -0.20, None, 'MB/s')
+        }
+    }
