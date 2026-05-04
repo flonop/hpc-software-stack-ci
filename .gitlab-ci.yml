@@ -2,6 +2,7 @@ stages:
   - generate
   - test
   - spack-test
+  - spack-build
 
 generate-pipeline:
   stage: generate
@@ -51,3 +52,20 @@ spack-test:
     paths:
       - spack-test-results.txt
     when: always
+
+spack-build:
+  stage: spack-build
+  tags:
+    - wr-cluster-login-runner
+  needs:
+    - spack-test
+  rules:
+    - changes:
+        - environments/magny1/spack.yaml
+  script:
+    - sudo -u spack-user /opt/spack/spack/bin/spack --env environments/magny1 concretize --force
+    - sudo -u spack-user /opt/spack/spack/bin/spack --env environments/magny1 install
+  artifacts:
+    paths:
+      - environments/magny1/spack.lock
+    when: on_success

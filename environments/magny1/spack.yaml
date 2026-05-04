@@ -1,0 +1,21 @@
+spack:
+  specs:
+    - mpich@5.0.0
+    - osu-micro-benchmarks@7.5.2 ^mpich@5.0.0
+    - hdf5@1.14.6
+    - cmake@3.31.11
+    - hwloc@2.13.0
+    - pkgconf@2.5.1
+    - python@3.14.3
+    - perl@5.42.0
+    - berkeley-db@18.1.40
+    - sqlite@3.51.2
+    - curl@8.18.0
+    - libxml2@2.15.1
+
+  concretizer:
+    unify: true
+
+  packages:
+    all:
+      compiler: [gcc@8.5.0]
