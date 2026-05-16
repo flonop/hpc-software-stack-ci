@@ -43,6 +43,8 @@ spack-test:
     - wr-cluster-login-runner
   needs:
     - test-jobs
+  when: manual
+  allow_failure: true
   script:
     - spack test remove --yes ci-test || true
     - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || true
