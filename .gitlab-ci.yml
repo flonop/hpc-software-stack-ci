@@ -15,9 +15,18 @@ generate-pipeline:
       import yaml
       with open('pipeline.yml') as f:
           data = yaml.safe_load(f)
+
+      PERFORMANCE_DEPENDENCIES = {
+          'MatmulPerformanceTest': ['MatmulCorrectnessTest'],
+          'MpiLatencyTest':        ['MpiTest'],
+          'MpiBandwidthTest':      ['MpiTest'],
+      }
+
       for job in data:
           if isinstance(data[job], dict) and 'script' in data[job]:
               data[job]['before_script'] = ['export PATH=/home/ci-eigendorf/reframe-env/bin:$PATH']
+              if job in PERFORMANCE_DEPENDENCIES:
+                  data[job]['needs'] = PERFORMANCE_DEPENDENCIES[job]
               # find filename of --report-junit set by --ci-generate
               junit_file = None
               for cmd in data[job]['script']:
