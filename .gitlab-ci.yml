@@ -18,8 +18,17 @@ generate-pipeline:
       for job in data:
           if isinstance(data[job], dict) and 'script' in data[job]:
               data[job]['before_script'] = ['export PATH=/home/ci-eigendorf/reframe-env/bin:$PATH']
+              # find filename of --report-junit set by --ci-generate
+              junit_file = None
+              for cmd in data[job]['script']:
+                  for part in cmd.split():
+                      if part.startswith('--report-junit='):
+                          junit_file = part.split('=', 1)[1]
               data[job]['artifacts'] = {
-                  'paths': ['reframe.log'],
+                  'paths': [junit_file or 'rfm-stage/**/*.xml'],
+                  'reports': {
+                      'junit': junit_file or 'rfm-stage/**/*.xml'
+                  },
                   'when': 'always'
               }
       with open('pipeline.yml', 'w') as f:
