@@ -2,24 +2,47 @@
 site_configuration = {
     'systems': [{
         'name': 'cluster',
-        'descr': 'Student HPC Cluster',
+        'descr': 'magny1',
         'hostnames': [r'magny1'],
         'modules_system': 'nomod',
         'partitions': [
             {
                 'name': 'login',
-                'descr': 'Login node - local execution, no Slurm',
+                'descr': 'login nodes',
                 'scheduler': 'local',
                 'launcher': 'local',
                 'environs': ['gnu'],
             },
             {
                 'name': 'compute',
-                'descr': 'Compute nodes',
+                'descr': 'compute nodes',
                 'scheduler': 'local',
                 'launcher': 'mpirun',
                 'access': ['--partition=compute'],
                 'environs': ['gnu-mpi'],
+                'max_jobs': 4,
+            }
+        ]
+    },
+    {
+        'name': 'ants',
+        'descr': 'ants',
+        'hostnames': [r'ants'],
+        'modules_system': 'nomod',
+        'partitions': [
+            {
+                'name': 'login',
+                'descr': 'login nodes',
+                'scheduler': 'local',
+                'launcher': 'local',
+                'environs': ['gnu'],
+            },
+            {
+                'name': 'compute',
+                'descr': 'compute nodes',
+                'scheduler': 'slurm',
+                'launcher': 'srun',
+                'environs': ['gnu-openblas'],
                 'max_jobs': 4,
             }
         ]
@@ -38,6 +61,17 @@ site_configuration = {
             'source /opt/spack/spack/share/spack/setup-env.sh',
             'spack load mpich@5.0.0',
             'spack load osu-micro-benchmarks',
+        ],
+    },
+    {
+        'name': 'gnu-openblas',
+        'cc': 'gcc',
+        'cxx': 'g++',
+        'ftn': 'gfortran',
+        'prepare_cmds': [
+            'source /opt/spack/main/env.sh',
+            'module load openblas/0.3.29-jf6xgmk',
+            'module load py-numpy/2.2.4-jolhhjs',
         ],
     }],
     'logging': [{
