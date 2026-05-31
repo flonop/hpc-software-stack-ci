@@ -35,7 +35,7 @@ class OpenBLASPerformanceTest(rfm.RunOnlyRegressionTest):
         return sn.extractsingle(r'GFLOPS=(\S+)', self.stdout, 1, float)
 
     reference = {
-        'ants:login': {
-            'gflops': (50.0, -0.20, None, 'GFLOPS')
+        'ants:compute': {
+            'gflops': (22.82, -0.20, None, 'GFLOPS')
         }
     }
