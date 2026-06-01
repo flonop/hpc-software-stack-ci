@@ -17,6 +17,7 @@ generate-pipeline:
       import os
       reframe_cluster = os.environ['REFRAME_ENV_CLUSTER']
       reframe_ants    = os.environ['REFRAME_ENV_ANTS']
+      ci_project_dir  = os.environ['CI_PROJECT_DIR']
       with open('pipeline.yml') as f:
           data = yaml.safe_load(f)
       PERFORMANCE_DEPENDENCIES = {
@@ -27,6 +28,7 @@ generate-pipeline:
       }
       for job in data:
           if isinstance(data[job], dict) and 'script' in data[job]:
+              data[job]['script'] = [cmd.replace(ci_project_dir, '${CI_PROJECT_DIR}') for cmd in data[job]['script']]
               data[job]['before_script'] = [f'export PATH={reframe_cluster}/bin:$PATH']
               if job in PERFORMANCE_DEPENDENCIES:
                   data[job]['needs'] = PERFORMANCE_DEPENDENCIES[job]
@@ -47,6 +49,7 @@ generate-pipeline:
           ants_data = yaml.safe_load(f) or {}
       for job in ants_data:
           if isinstance(ants_data[job], dict) and 'script' in ants_data[job]:
+              ants_data[job]['script'] = [cmd.replace(ci_project_dir, '${CI_PROJECT_DIR}') for cmd in ants_data[job]['script']]
               ants_data[job]['tags'] = ['ants-login-runner']
               ants_data[job]['before_script'] = [
                   f'export PATH={reframe_ants}/bin:$PATH',
