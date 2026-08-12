@@ -21,7 +21,7 @@ class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):
         return sn.extractsingle(r'GFLOPS=(\S+)', self.stdout, 1, float)
 
     reference = {
-        'cluster:compute': {
+        'cluster:login': {
             'gflops': (5.0, -0.5, None, 'GFLOPS'),  # min 5 GFLOPS, -50% tolerance
         }
     }
