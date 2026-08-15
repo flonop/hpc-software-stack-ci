@@ -12,6 +12,10 @@ spack:
     - sqlite@3.51.2
     - curl@8.18.0
     - libxml2@2.15.1
+    - py-numpy@2.4.4
+    - py-pandas@3.0.2
+    - py-scikit-learn@1.8.0
+    - py-matplotlib@3.10.8
 
   concretizer:
     unify: true

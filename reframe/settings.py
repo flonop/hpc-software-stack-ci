@@ -48,10 +48,17 @@ site_configuration = {
         ]
     }],
     'environments': [{
-    	'name': 'gnu',
-    	'cc': 'gcc',
-    	'cxx': 'g++',
-    	'ftn': 'gfortran',
+        'name': 'gnu',
+        'cc': 'gcc',
+        'cxx': 'g++',
+        'ftn': 'gfortran',
+        'prepare_cmds': [
+            'source /opt/spack/spack/share/spack/setup-env.sh',
+            'spack load py-numpy@2.4.4',
+            'spack load py-pandas@3.0.2',
+            'spack load py-scikit-learn@1.8.0',
+            'spack load py-matplotlib@3.10.8',
+        ],
     },
     {
         'name': 'gnu-mpi',
