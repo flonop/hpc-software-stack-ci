@@ -22,4 +22,5 @@ spack:
 
   packages:
     all:
-      compiler: [gcc@8.5.0]
+      require:
+        - '%gcc@12.5.0'
