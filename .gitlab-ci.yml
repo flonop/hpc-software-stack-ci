@@ -1,8 +1,8 @@
 stages:
   - generate
+  - spack-build
   - test
   - spack-test
-  - spack-build
 
 generate-pipeline:
   stage: generate
@@ -24,30 +24,10 @@ test-jobs:
         job: generate-pipeline
     strategy: depend
 
-spack-test:
-  stage: spack-test
-  tags:
-    - wr-cluster-login-runner
-  needs:
-    - test-jobs
-  when: manual
-  allow_failure: true
-  script:
-    - spack test remove --yes ci-test || true
-    - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || true
-    - spack test results ci-test | tee spack-test-results.txt
-    - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
-  artifacts:
-    paths:
-      - spack-test-results.txt
-    when: always
-
 spack-build:
   stage: spack-build
   tags:
     - wr-cluster-login-runner
-  needs:
-    - spack-test
   rules:
     - changes:
         - environments/magny1/spack.yaml
@@ -60,3 +40,19 @@ spack-build:
     paths:
       - environments/magny1/spack.lock
     when: on_success
+
+spack-test:
+  stage: spack-test
+  tags:
+    - wr-cluster-login-runner
+  when: manual
+  allow_failure: true
+  script:
+    - spack test remove --yes ci-test || true
+    - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || true
+    - spack test results ci-test | tee spack-test-results.txt
+    - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
+  artifacts:
+    paths:
+      - spack-test-results.txt
+    when: always
