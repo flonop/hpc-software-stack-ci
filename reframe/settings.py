@@ -1,4 +1,3 @@
-# reframe/settings.py
 site_configuration = {
     'systems': [{
         'name': 'cluster',
@@ -28,7 +27,11 @@ site_configuration = {
         'name': 'ants',
         'descr': 'ants',
         'hostnames': [r'ants'],
-        'modules_system': 'nomod',
+        # provided as a spack package
+        # requires `source /opt/spack/main/env.sh` BEFORE reframe starts
+        # so modulecmd is on PATH for ReFrame's module-system sanity check
+        # env.sh only exists on ants!
+        'modules_system': 'envmod',
         'partitions': [
             {
                 'name': 'login',
@@ -75,11 +78,10 @@ site_configuration = {
         'cc': 'gcc',
         'cxx': 'g++',
         'ftn': 'gfortran',
-        'prepare_cmds': [
-            'source /opt/spack/main/env.sh',
-            'module load openblas/0.3.29-jf6xgmk',
-            'module load py-numpy/2.2.4-jolhhjs',
-        ],
+        'modules': [
+            'openblas/0.3.29-jf6xgmk',
+            'py-numpy/2.2.4-jolhhjs',
+    ],
     }],
     'logging': [{
         'handlers': [{'type': 'file', 'name': 'reframe.log', 'level': 'debug'}]

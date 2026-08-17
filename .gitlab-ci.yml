@@ -19,6 +19,7 @@ generate-pipeline-ants:
   tags:
     - ants-login-runner
   script:
+    - source /opt/spack/main/env.sh
     - ${REFRAME_ENV_ANTS}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system ants --ci-generate=${CI_PROJECT_DIR}/pipeline-ants.yml
   artifacts:
     paths:
