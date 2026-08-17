@@ -4,13 +4,34 @@ stages:
   - test
   - spack-test
 
-generate-pipeline:
+generate-pipeline-cluster:
   stage: generate
   tags:
     - wr-cluster-login-runner
   script:
     - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system cluster --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
-    - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system ants --ci-generate=${CI_PROJECT_DIR}/pipeline-ants.yml
+  artifacts:
+    paths:
+      - pipeline.yml
+
+generate-pipeline-ants:
+  stage: generate
+  tags:
+    - ants-login-runner
+  script:
+    - ${REFRAME_ENV_ANTS}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system ants --ci-generate=${CI_PROJECT_DIR}/pipeline-ants.yml
+  artifacts:
+    paths:
+      - pipeline-ants.yml
+
+merge-pipeline:
+  stage: generate
+  tags:
+    - wr-cluster-login-runner
+  needs:
+    - generate-pipeline-cluster
+    - generate-pipeline-ants
+  script:
     - python3 ci/generate_pipeline.py
   artifacts:
     paths:
@@ -21,7 +42,7 @@ test-jobs:
   trigger:
     include:
       - artifact: pipeline.yml
-        job: generate-pipeline
+        job: merge-pipeline
     strategy: depend
 
 spack-build:
