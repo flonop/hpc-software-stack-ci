@@ -46,6 +46,19 @@ test-jobs:
         job: merge-pipeline
     strategy: depend
 
+module-load-test:
+  stage: test
+  tags:
+    - ants-login-runner
+  when: manual
+  allow_failure: true
+  script:
+    - ./module_sweep.sh | tee module-sweep-results.txt
+  artifacts:
+    paths:
+      - module-sweep-results.txt
+    when: always
+
 spack-build:
   stage: spack-build
   tags:
