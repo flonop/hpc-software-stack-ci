@@ -79,18 +79,30 @@ spack-build:
       - environments/magny1/spack.lock
     when: on_success
 
-spack-test:
+.spack-test-base:
   stage: spack-test
-  tags:
-    - wr-cluster-login-runner
   when: manual
   allow_failure: true
   script:
     - spack test remove --yes ci-test || true
     - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || true
-    - spack test results ci-test | tee spack-test-results.txt
+    - spack test results ci-test | tee spack-test-results-${CLUSTER_NAME}.txt
     - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
   artifacts:
-    paths:
-      - spack-test-results.txt
     when: always
+    paths:
+      - spack-test-results-${CLUSTER_NAME}.txt
+
+spack-test-cluster:
+  extends: .spack-test-base
+  tags:
+    - wr-cluster-login-runner
+  variables:
+    CLUSTER_NAME: "cluster"
+
+spack-test-ants:
+  extends: .spack-test-base
+  tags:
+    - ants-login-runner
+  variables:
+    CLUSTER_NAME: "ants"
