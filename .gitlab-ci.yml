@@ -48,7 +48,6 @@ test-jobs:
 
 .module-load-test-base:
   stage: test
-  when: manual
   allow_failure: true
   script:
     - ./module_sweep.sh | tee module-sweep-results-${CLUSTER_NAME}.txt
