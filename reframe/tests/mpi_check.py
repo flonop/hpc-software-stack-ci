@@ -10,7 +10,8 @@ class MpiTest(rfm.RegressionTest):
     sourcesdir = 'src/e4s/mpich/'
     executable = './run.sh'
 
-    def __init__(self):
+    @run_before('compile')
+    def set_compiler(self):
         self.build_system.cc = 'mpicc'
 
     @sanity_function
