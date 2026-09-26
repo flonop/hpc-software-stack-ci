@@ -40,7 +40,7 @@ def main():
     reframe_ants = os.environ['REFRAME_ENV_ANTS']
     project_dir = os.environ['CI_PROJECT_DIR']
 
-    with open('pipeline.yml') as f:
+    with open('pipeline-magny1.yml') as f:
         data = yaml.safe_load(f)
 
     for name, job in data.items():
@@ -68,7 +68,7 @@ def main():
             )
             data[f'ants-{name}'] = job
 
-    with open('pipeline.yml', 'w') as f:
+    with open('pipeline-magny1.yml', 'w') as f:
         yaml.dump(data, f)
 
 

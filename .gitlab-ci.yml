@@ -9,10 +9,10 @@ generate-pipeline-magny1:
   tags:
     - wr-cluster-login-runner
   script:
-    - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system magny1 --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+    - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system magny1 --ci-generate=${CI_PROJECT_DIR}/pipeline-magny1.yml
   artifacts:
     paths:
-      - pipeline.yml
+      - pipeline-magny1.yml
 
 generate-pipeline-ants:
   stage: generate
@@ -36,13 +36,13 @@ merge-pipeline:
     - python3 ci/generate_pipeline.py
   artifacts:
     paths:
-      - pipeline.yml
+      - pipeline-magny1.yml
 
 test-jobs:
   stage: test
   trigger:
     include:
-      - artifact: pipeline.yml
+      - artifact: pipeline-magny1.yml
         job: merge-pipeline
     strategy: depend
 
