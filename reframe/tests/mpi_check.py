@@ -4,7 +4,7 @@ import reframe.utility.sanity as sn
 @rfm.simple_test
 class MpiTest(rfm.RegressionTest):
     descr = 'e4s mpi suite'
-    valid_systems = ['cluster:compute']
+    valid_systems = ['magny1:compute']
     valid_prog_environs = ['gnu-mpi']
     build_system = 'Make'
     sourcesdir = 'src/e4s/mpich/'
@@ -24,7 +24,7 @@ class MpiTest(rfm.RegressionTest):
 @rfm.simple_test
 class MpiLatencyTest(rfm.RunOnlyRegressionTest):
     descr = 'MPI point-to-point latency (OSU)'
-    valid_systems = ['cluster:compute']
+    valid_systems = ['magny1:compute']
     valid_prog_environs = ['gnu-mpi']
     executable = 'osu_latency'
     num_tasks = 2
@@ -41,7 +41,7 @@ class MpiLatencyTest(rfm.RunOnlyRegressionTest):
         )
 
     reference = {
-        'cluster:compute': {
+        'magny1:compute': {
             'latency': (2.37, None, 0.20)  # 20 pecent tolerance to measured value
         }
     }
@@ -49,7 +49,7 @@ class MpiLatencyTest(rfm.RunOnlyRegressionTest):
 @rfm.simple_test
 class MpiBandwidthTest(rfm.RunOnlyRegressionTest):
     descr = 'MPI point-to-point bandwidth (OSU)'
-    valid_systems = ['cluster:compute']
+    valid_systems = ['magny1:compute']
     valid_prog_environs = ['gnu-mpi']
     executable = 'osu_bw'
     num_tasks = 2
@@ -67,7 +67,7 @@ class MpiBandwidthTest(rfm.RunOnlyRegressionTest):
         )
 
     reference = {
-        'cluster:compute': {
+        'magny1:compute': {
             'bandwidth': (3575.44, -0.20, None, 'MB/s')
         }
     }

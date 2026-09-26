@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import os
-
 import yaml
 
 PERFORMANCE_DEPENDENCIES = {
@@ -37,7 +36,7 @@ def patch_job(name, job, project_dir, before_script, needs=None, tags=None):
 
 
 def main():
-    reframe_cluster = os.environ['REFRAME_ENV_CLUSTER']
+    reframe_magny1 = os.environ['REFRAME_ENV_MAGNY1']
     reframe_ants = os.environ['REFRAME_ENV_ANTS']
     project_dir = os.environ['CI_PROJECT_DIR']
 
@@ -48,7 +47,7 @@ def main():
         if isinstance(job, dict) and 'script' in job:
             patch_job(
                 name, job, project_dir,
-                before_script=[f'export PATH={reframe_cluster}/bin:$PATH'],
+                before_script=[f'export PATH={reframe_magny1}/bin:$PATH'],
                 needs=PERFORMANCE_DEPENDENCIES.get(name),
             )
 

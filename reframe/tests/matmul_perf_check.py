@@ -4,7 +4,7 @@ import reframe.utility.sanity as sn
 @rfm.simple_test
 class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):
     descr = 'numpy matrix multiply: performance threshold on large matrix'
-    valid_systems = ['cluster:login']
+    valid_systems = ['magny1:login']
     valid_prog_environs = ['gnu']
     sourcesdir = 'src/matmul'
     executable = 'python3'
@@ -21,7 +21,7 @@ class MatmulPerformanceTest(rfm.RunOnlyRegressionTest):
         return sn.extractsingle(r'GFLOPS=(\S+)', self.stdout, 1, float)
 
     reference = {
-        'cluster:login': {
+        'magny1:login': {
             'gflops': (5.0, -0.5, None, 'GFLOPS'),  # min 5 GFLOPS, -50% tolerance
         }
     }

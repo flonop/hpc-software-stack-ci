@@ -4,12 +4,12 @@ stages:
   - test
   - spack-test
 
-generate-pipeline-cluster:
+generate-pipeline-magny1:
   stage: generate
   tags:
     - wr-cluster-login-runner
   script:
-    - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system cluster --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
+    - ${REFRAME_ENV_CLUSTER}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system magny1 --ci-generate=${CI_PROJECT_DIR}/pipeline.yml
   artifacts:
     paths:
       - pipeline.yml
@@ -30,7 +30,7 @@ merge-pipeline:
   tags:
     - wr-cluster-login-runner
   needs:
-    - generate-pipeline-cluster
+    - generate-pipeline-magny1
     - generate-pipeline-ants
   script:
     - python3 ci/generate_pipeline.py
@@ -56,12 +56,12 @@ test-jobs:
       - module-sweep-results-${CLUSTER_NAME}.txt
     when: always
 
-module-load-test-cluster:
+module-load-test-magny1:
   extends: .module-load-test-base
   tags:
     - wr-cluster-login-runner
   variables:
-    CLUSTER_NAME: "cluster"
+    CLUSTER_NAME: "magny1"
 
 module-load-test-ants:
   extends: .module-load-test-base
@@ -106,12 +106,12 @@ spack-build:
     paths:
       - spack-test-results-${CLUSTER_NAME}.txt
 
-spack-test-cluster:
+spack-test-magny1:
   extends: .spack-test-base
   tags:
     - wr-cluster-login-runner
   variables:
-    CLUSTER_NAME: "cluster"
+    CLUSTER_NAME: "magny1"
 
 spack-test-ants:
   extends: .spack-test-base

@@ -4,7 +4,7 @@ import reframe.utility.sanity as sn
 @rfm.simple_test
 class MatmulCorrectnessTest(rfm.RunOnlyRegressionTest):
     descr = 'numpy matrix multiply: correctness and BLAS sanity'
-    valid_systems = ['cluster:login']
+    valid_systems = ['magny1:login']
     valid_prog_environs = ['gnu']
     sourcesdir = 'src/matmul'
     executable = 'python3'

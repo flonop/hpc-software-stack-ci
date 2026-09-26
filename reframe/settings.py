@@ -1,6 +1,6 @@
 site_configuration = {
     'systems': [{
-        'name': 'cluster',
+        'name': 'magny1',
         'descr': 'magny1',
         'hostnames': [r'magny1'],
         'modules_system': 'nomod',
