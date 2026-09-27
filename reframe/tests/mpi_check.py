@@ -43,7 +43,7 @@ class MpiLatencyTest(rfm.RunOnlyRegressionTest):
 
     reference = {
         'magny1:compute': {
-            'latency': (2.37, None, 0.20)  # 20 pecent tolerance to measured value
+            'latency': (2.37, None, 0.20)  # 20 percent tolerance to measured value
         }
     }
 
