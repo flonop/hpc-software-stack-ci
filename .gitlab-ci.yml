@@ -46,31 +46,20 @@ test-jobs:
         job: merge-pipeline
     strategy: depend
 
-.module-load-test-base:
-  stage: test
-  allow_failure: true
-  script:
-    - ./module_sweep.sh | tee module-sweep-results-${CLUSTER_NAME}.txt
-  artifacts:
-    paths:
-      - module-sweep-results-${CLUSTER_NAME}.txt
-    when: always
-
-module-load-test-magny1:
-  extends: .module-load-test-base
-  tags:
-    - wr-cluster-login-runner
-  variables:
-    CLUSTER_NAME: "magny1"
-
 module-load-test-ants:
-  extends: .module-load-test-base
+  stage: test
   tags:
     - ants-login-runner
-  variables:
-    CLUSTER_NAME: "ants"
+  allow_failure: true
   before_script:
     - source /opt/spack/main/env.sh
+    - export -f module
+  script:
+    - ./module_sweep.sh | tee module-sweep-results-ants.txt
+  artifacts:
+    paths:
+      - module-sweep-results-ants.txt
+    when: always
 
 spack-build:
   stage: spack-build

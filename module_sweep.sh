@@ -7,9 +7,6 @@
 PASS=0
 FAIL=0
 
-# specific to ants
-source /opt/spack/main/env.sh
-
 # discover and filter available modules
 MODULES=$(module -t avail 2>&1 | grep -v ':$' | grep -v '^\s*$' | sed -E 's/\s*<L>\s*$//')
 
