@@ -71,10 +71,12 @@ spack-build:
   script:
     - sudo -u spack-user mkdir -p /opt/spack/envs/magny1
     - cat environments/magny1/spack.yaml | sudo -u spack-user tee /opt/spack/envs/magny1/spack.yaml > /dev/null
+    - cd /opt/spack/envs/magny1
     - sudo -u spack-user /opt/spack/spack/bin/spack mirror list | grep -q local-buildcache || sudo -u spack-user /opt/spack/spack/bin/spack mirror add local-buildcache file:///opt/spack/spack-buildcache
     - sudo -u spack-user /opt/spack/spack/bin/spack --env /opt/spack/envs/magny1 concretize --force
     - sudo -u spack-user /opt/spack/spack/bin/spack --env /opt/spack/envs/magny1 install --use-buildcache auto
     - sudo -u spack-user /opt/spack/spack/bin/spack buildcache push local-buildcache --update-index
+    - cd "${CI_PROJECT_DIR}"
     - sudo -u spack-user cat /opt/spack/envs/magny1/spack.lock | tee environments/magny1/spack.lock > /dev/null
   artifacts:
     paths:
