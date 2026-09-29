@@ -34,13 +34,6 @@ site_configuration = {
         'modules_system': 'envmod',
         'partitions': [
             {
-                'name': 'login',
-                'descr': 'login nodes',
-                'scheduler': 'local',
-                'launcher': 'local',
-                'environs': ['gnu'],
-            },
-            {
                 'name': 'compute',
                 'descr': 'compute nodes',
                 'scheduler': 'slurm',
