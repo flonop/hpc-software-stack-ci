@@ -50,7 +50,7 @@ site_configuration = {
         'ftn': 'gfortran',
         'prepare_cmds': [
             'source /opt/spack/spack/share/spack/setup-env.sh || exit 1',
-            'spack load py-numpy@2.4.4 || exit 1',
+            'spack load py-numpy@2.3.5 || exit 1',
             'spack load py-pandas@3.0.2 || exit 1',
             'spack load py-scikit-learn@1.8.0 || exit 1',
             'spack load py-matplotlib@3.10.8 || exit 1',
