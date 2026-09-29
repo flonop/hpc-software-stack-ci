@@ -68,6 +68,8 @@ spack-build:
   rules:
     - changes:
         - environments/magny1/spack.yaml
+    - when: manual
+      allow_failure: true
   script:
     - sudo -u spack-user mkdir -p /opt/spack/envs/magny1
     - cat environments/magny1/spack.yaml | sudo -u spack-user tee /opt/spack/envs/magny1/spack.yaml > /dev/null
