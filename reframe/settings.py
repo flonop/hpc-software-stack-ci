@@ -50,6 +50,7 @@ site_configuration = {
         'ftn': 'gfortran',
         'prepare_cmds': [
             'source /opt/spack/spack/share/spack/setup-env.sh || exit 1',
+            'spack env activate /opt/spack/envs/magny1 || exit 1',
             'spack load py-numpy@2.3.5 || exit 1',
             'spack load py-pandas@3.0.2 || exit 1',
             'spack load py-scikit-learn@1.8.0 || exit 1',
@@ -62,6 +63,7 @@ site_configuration = {
         'cxx': 'mpicxx',
         'prepare_cmds': [
             'source /opt/spack/spack/share/spack/setup-env.sh || exit 1',
+            'spack env activate /opt/spack/envs/magny1 || exit 1',
             'spack load mpich@5.0.0 || exit 1',
             'spack load osu-micro-benchmarks || exit 1',
         ],
