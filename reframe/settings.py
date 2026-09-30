@@ -38,6 +38,7 @@ site_configuration = {
                 'descr': 'compute nodes',
                 'scheduler': 'slurm',
                 'launcher': 'srun',
+                'prepare_cmds': ['source /opt/spack/main/env.sh || exit 1'],
                 'environs': ['gnu-openblas'],
                 'max_jobs': 4,
             }
