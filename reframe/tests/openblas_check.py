@@ -25,6 +25,7 @@ class OpenBLASPerformanceTest(rfm.RunOnlyRegressionTest):
     sourcesdir = 'src/openblas'
     executable = 'python3'
     executable_opts = ['openblas_perf.py']
+    exclusive_access = True
 
     @sanity_function
     def validate(self):
@@ -36,6 +37,6 @@ class OpenBLASPerformanceTest(rfm.RunOnlyRegressionTest):
 
     reference = {
         'ants:compute': {
-            'gflops': (22.82, -0.20, None, 'GFLOPS')
+            'gflops': (58.33, -0.05, None, 'GFLOPS')
         }
     }

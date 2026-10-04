@@ -38,6 +38,8 @@ site_configuration = {
                 'descr': 'compute nodes',
                 'scheduler': 'slurm',
                 'launcher': 'srun',
+                # only identical EPYC 7443 nodes ant[13-20]
+                'access': ['--exclude=ant6,ant10,ant11'],
                 'prepare_cmds': ['source /opt/spack/main/env.sh || exit 1'],
                 'environs': ['gnu-openblas'],
                 'max_jobs': 4,
