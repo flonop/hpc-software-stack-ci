@@ -1,6 +1,6 @@
-CC = $(TEST_CC_MPI) #mpicc
+CC = mpicc
 CFLAGS = -Wall -g
-LD = $(TEST_CC_MPI) #mpicc
+LD = $(CC)
 LDFLAGS = 
 
 all: initfinalize sendrecv broadcast onesided

@@ -2,7 +2,7 @@
 
 . ./setup.sh
 
-if [ $e4s_print_color = true -a  -n "$TERM" ];
+if [ "$e4s_print_color" = true -a -n "$TERM" ];
 then
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -17,10 +17,9 @@ fi
 
 for PROG in initfinalize sendrecv broadcast onesided ; do
     echo -e "Running ${BBLUE}${PROG}${NC}"
-    #mpiexec  -n 4 
     eval $TEST_RUN ./${PROG}
     RC=$?
-    if [ $? != 0 ]; then
+    if [ $RC != 0 ]; then
 	echo -e "                                 ${BRED}[FAILED]${NC}"
     else
 	echo -e "                                 ${BGREEN}[PASSED]${NC}"

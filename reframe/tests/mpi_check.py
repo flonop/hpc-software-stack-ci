@@ -1,5 +1,6 @@
 import reframe as rfm
 import reframe.utility.sanity as sn
+from reframe.core.backends import getlauncher
 
 @rfm.simple_test
 class MpiTest(rfm.RegressionTest):
@@ -10,9 +11,10 @@ class MpiTest(rfm.RegressionTest):
     sourcesdir = 'src/e4s/mpich/'
     executable = './run.sh'
 
-    @run_before('compile')
-    def set_compiler(self):
-        self.build_system.cc = 'mpicc'
+    # run.sh launches the MPI programs itself via mpiexec
+    @run_before('run')
+    def replace_launcher(self):
+        self.job.launcher = getlauncher('local')()
 
     @sanity_function
     def validate(self):
