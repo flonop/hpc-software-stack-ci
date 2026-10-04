@@ -15,14 +15,17 @@ BBLUE='\033[1;34m'
 NC='\033[0m'
 fi
 
+ret=0
 for PROG in initfinalize sendrecv broadcast onesided ; do
     echo -e "Running ${BBLUE}${PROG}${NC}"
     eval $TEST_RUN ./${PROG}
     RC=$?
     if [ $RC != 0 ]; then
 	echo -e "                                 ${BRED}[FAILED]${NC}"
+	ret=1
     else
 	echo -e "                                 ${BGREEN}[PASSED]${NC}"
     fi
 done
 
+exit $ret
