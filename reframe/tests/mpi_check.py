@@ -35,7 +35,10 @@ class MpiLatencyTest(rfm.RunOnlyRegressionTest):
 
     @sanity_function
     def validate(self):
-        return sn.assert_found(r'# OSU MPI Latency Test', self.stdout)
+        return sn.all([
+            sn.assert_found(r'# OSU MPI Latency Test', self.stdout),
+            sn.assert_found(r'^1\s+\d', self.stdout), # message size needs to be measured
+        ])
 
     @performance_function('us')
     def latency(self):
@@ -60,7 +63,10 @@ class MpiBandwidthTest(rfm.RunOnlyRegressionTest):
 
     @sanity_function
     def validate(self):
-        return sn.assert_found(r'# OSU MPI Bandwidth Test', self.stdout)
+        return sn.all([
+            sn.assert_found(r'# OSU MPI Bandwidth Test', self.stdout),
+            sn.assert_found(r'^65536\s+\d', self.stdout), # message size needs to be measured
+        ])
 
     @performance_function('MB/s')
     def bandwidth(self):
