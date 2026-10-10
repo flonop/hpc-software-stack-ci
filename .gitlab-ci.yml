@@ -88,12 +88,12 @@ spack-build:
 .spack-test-base:
   stage: spack-test
   when: manual
-  allow_failure: true
+  allow_failure: true # mpich and libxml2 fail consistently (known issues)
   script:
     - spack test remove --yes ci-test || true
-    - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || true
+    - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || rc=$? # do not block the pipeline
     - spack test results ci-test | tee spack-test-results-${CLUSTER_NAME}.txt
-    - spack test results -f ci-test && echo "SOME TESTS FAILED" || true
+    - exit ${rc:-0} # report as warning
   artifacts:
     when: always
     paths:
