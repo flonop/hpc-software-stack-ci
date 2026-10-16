@@ -63,6 +63,7 @@ module-load-test-ants:
 
 spack-build:
   stage: spack-build
+  resource_group: spack-env-magny1
   tags:
     - wr-cluster-login-runner
   rules:
