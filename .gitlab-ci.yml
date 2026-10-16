@@ -108,6 +108,9 @@ spack-test-magny1:
       artifacts: false
   tags:
     - wr-cluster-login-runner
+  before_script:
+    - source /opt/spack/spack/share/spack/setup-env.sh
+    - spack env activate /opt/spack/envs/magny1
   variables:
     CLUSTER_NAME: "magny1"
     SPACK_TEST_PACKAGES: "hdf5 berkeley-db python perl sqlite" # mpich and libxml2 fail consistently (known issues)
