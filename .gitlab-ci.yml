@@ -2,7 +2,6 @@ stages:
   - generate
   - spack-build
   - test
-  - spack-test
 
 generate-pipeline-magny1:
   stage: generate
@@ -50,6 +49,7 @@ module-load-test-ants:
   stage: test
   tags:
     - ants-login-runner
+  needs: []
   allow_failure: true
   before_script:
     - source /opt/spack/main/env.sh
@@ -68,8 +68,6 @@ spack-build:
   rules:
     - changes:
         - environments/magny1/spack.yaml
-    - when: manual
-      allow_failure: true
   script:
     - sudo -u spack-user mkdir -p /opt/spack/envs/magny1
     - cat environments/magny1/spack.yaml | sudo -u spack-user tee /opt/spack/envs/magny1/spack.yaml > /dev/null
@@ -86,14 +84,16 @@ spack-build:
     when: on_success
 
 .spack-test-base:
-  stage: spack-test
-  when: manual
+  stage: test
   allow_failure: true # mpich and libxml2 fail consistently (known issues)
+  variables:
+    TEST_ALIAS: ci-test-${CI_JOB_ID}
   script:
-    - spack test remove --yes ci-test || true
-    - spack test run --alias ci-test hdf5 berkeley-db mpich python libxml2 perl sqlite || rc=$? # do not block the pipeline
-    - spack test results ci-test | tee spack-test-results-${CLUSTER_NAME}.txt
+    - spack test run --alias ${TEST_ALIAS} hdf5 berkeley-db mpich python libxml2 perl sqlite || rc=$? # do not block the pipeline
+    - spack test results ${TEST_ALIAS} | tee spack-test-results-${CLUSTER_NAME}.txt
     - exit ${rc:-0} # report as warning
+  after_script:
+    - spack test remove --yes ${TEST_ALIAS} || true
   artifacts:
     when: always
     paths:
@@ -101,6 +101,10 @@ spack-build:
 
 spack-test-magny1:
   extends: .spack-test-base
+  needs:
+    - job: spack-build
+      optional: true
+      artifacts: false
   tags:
     - wr-cluster-login-runner
   variables:
@@ -110,5 +114,6 @@ spack-test-ants:
   extends: .spack-test-base
   tags:
     - ants-login-runner
+  needs: []
   variables:
     CLUSTER_NAME: "ants"
