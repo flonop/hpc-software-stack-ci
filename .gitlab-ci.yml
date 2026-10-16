@@ -89,8 +89,9 @@ spack-build:
   allow_failure: true
   variables:
     TEST_ALIAS: ci-test-${CI_JOB_ID}
+    SPACK_TEST_CMD: spack
   script:
-    - spack test run --alias ${TEST_ALIAS} ${SPACK_TEST_PACKAGES} || rc=$? # do not block the pipeline
+    - ${SPACK_TEST_CMD} test run --alias ${TEST_ALIAS} ${SPACK_TEST_PACKAGES} || rc=$? # do not block the pipeline
     - spack test results ${TEST_ALIAS} | tee spack-test-results-${CLUSTER_NAME}.txt
     - exit ${rc:-0} # report as warning
   after_script:
@@ -122,4 +123,6 @@ spack-test-ants:
   needs: []
   variables:
     CLUSTER_NAME: "ants"
+    SPACK_TEST_CMD: "srun --mpi=none --ntasks=1 --cpus-per-task=4 --time=01:00:00 /opt/spack/main/spack/bin/spack"
+    SLURM_OVERLAP: "1"
     SPACK_TEST_PACKAGES: "hdf5 berkeley-db mpich python perl sqlite" # libxml2 fails consistently (known issue)
