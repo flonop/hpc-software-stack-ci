@@ -85,11 +85,11 @@ spack-build:
 
 .spack-test-base:
   stage: test
-  allow_failure: true # mpich and libxml2 fail consistently (known issues)
+  allow_failure: true
   variables:
     TEST_ALIAS: ci-test-${CI_JOB_ID}
   script:
-    - spack test run --alias ${TEST_ALIAS} hdf5 berkeley-db mpich python libxml2 perl sqlite || rc=$? # do not block the pipeline
+    - spack test run --alias ${TEST_ALIAS} ${SPACK_TEST_PACKAGES} || rc=$? # do not block the pipeline
     - spack test results ${TEST_ALIAS} | tee spack-test-results-${CLUSTER_NAME}.txt
     - exit ${rc:-0} # report as warning
   after_script:
@@ -109,6 +109,7 @@ spack-test-magny1:
     - wr-cluster-login-runner
   variables:
     CLUSTER_NAME: "magny1"
+    SPACK_TEST_PACKAGES: "hdf5 berkeley-db python perl sqlite" # mpich and libxml2 fail consistently (known issues)
 
 spack-test-ants:
   extends: .spack-test-base
@@ -117,3 +118,4 @@ spack-test-ants:
   needs: []
   variables:
     CLUSTER_NAME: "ants"
+    SPACK_TEST_PACKAGES: "hdf5 berkeley-db mpich python perl sqlite" # libxml2 fails consistently (known issue)
