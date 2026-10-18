@@ -91,13 +91,15 @@ spack-build:
     TEST_ALIAS: ci-test-${CI_JOB_ID}
     SPACK_TEST_CMD: spack
   script:
-    - ${SPACK_TEST_CMD} test run --alias ${TEST_ALIAS} ${SPACK_TEST_PACKAGES} || rc=$? # do not block the pipeline
+    - ${SPACK_TEST_CMD} test run --alias ${TEST_ALIAS} --log-format junit --log-file ${CI_PROJECT_DIR}/spack-test-report-${CLUSTER_NAME}.xml ${SPACK_TEST_PACKAGES} || rc=$? # do not block the pipeline
     - spack test results ${TEST_ALIAS} | tee spack-test-results-${CLUSTER_NAME}.txt
     - exit ${rc:-0} # report as warning
   after_script:
     - spack test remove --yes ${TEST_ALIAS} || true
   artifacts:
     when: always
+    reports:
+      junit: spack-test-report-${CLUSTER_NAME}.xml
     paths:
       - spack-test-results-${CLUSTER_NAME}.txt
 
