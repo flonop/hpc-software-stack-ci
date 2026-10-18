@@ -18,7 +18,7 @@ def junit_file_from_script(script):
     return None
 
 
-def patch_job(name, job, project_dir, before_script, needs=None, tags=None):
+def patch_job(job, project_dir, before_script, needs=None, tags=None):
     job['script'] = [cmd.replace(project_dir, '${CI_PROJECT_DIR}') for cmd in job['script']]
     job['before_script'] = before_script
     if tags is not None:
@@ -35,41 +35,40 @@ def patch_job(name, job, project_dir, before_script, needs=None, tags=None):
     }
 
 
+def patch_pipeline(path, project_dir, before_script, tags=None):
+    with open(path) as f:
+        data = yaml.safe_load(f) or {}
+
+    for name, job in data.items():
+        if isinstance(job, dict) and 'script' in job:
+            patch_job(
+                job, project_dir,
+                before_script=before_script,
+                needs=PERFORMANCE_DEPENDENCIES.get(name),
+                tags=tags,
+            )
+
+    with open(path, 'w') as f:
+        yaml.dump(data, f)
+
+
 def main():
     reframe_magny1 = os.environ['REFRAME_ENV_MAGNY1']
     reframe_ants = os.environ['REFRAME_ENV_ANTS']
     project_dir = os.environ['CI_PROJECT_DIR']
 
-    with open('pipeline-magny1.yml') as f:
-        data = yaml.safe_load(f)
-
-    for name, job in data.items():
-        if isinstance(job, dict) and 'script' in job:
-            patch_job(
-                name, job, project_dir,
-                before_script=[f'export PATH={reframe_magny1}/bin:$PATH'],
-                needs=PERFORMANCE_DEPENDENCIES.get(name),
-            )
-
-    with open('pipeline-ants.yml') as f:
-        ants_data = yaml.safe_load(f) or {}
-
-    for name, job in ants_data.items():
-        if isinstance(job, dict) and 'script' in job:
-            needs = PERFORMANCE_DEPENDENCIES.get(name)
-            patch_job(
-                name, job, project_dir,
-                before_script=[
-                    f'export PATH={reframe_ants}/bin:$PATH',
-                    'source /opt/spack/main/env.sh',
-                ],
-                needs=[f'ants-{dep}' for dep in needs] if needs else None,
-                tags=['ants-login-runner'],
-            )
-            data[f'ants-{name}'] = job
-
-    with open('pipeline-magny1.yml', 'w') as f:
-        yaml.dump(data, f)
+    patch_pipeline(
+        'pipeline-magny1.yml', project_dir,
+        before_script=[f'export PATH={reframe_magny1}/bin:$PATH'],
+    )
+    patch_pipeline(
+        'pipeline-ants.yml', project_dir,
+        before_script=[
+            f'export PATH={reframe_ants}/bin:$PATH',
+            'source /opt/spack/main/env.sh',
+        ],
+        tags=['ants-login-runner'],
+    )
 
 
 if __name__ == '__main__':

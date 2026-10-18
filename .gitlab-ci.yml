@@ -24,7 +24,7 @@ generate-pipeline-ants:
     paths:
       - pipeline-ants.yml
 
-merge-pipeline:
+patch-pipelines:
   stage: generate
   tags:
     - wr-cluster-login-runner
@@ -36,13 +36,29 @@ merge-pipeline:
   artifacts:
     paths:
       - pipeline-magny1.yml
+      - pipeline-ants.yml
 
-test-jobs:
+test-jobs-magny1:
   stage: test
+  needs:
+    - patch-pipelines
+    - job: spack-build
+      optional: true
+      artifacts: false
   trigger:
     include:
       - artifact: pipeline-magny1.yml
-        job: merge-pipeline
+        job: patch-pipelines
+    strategy: depend
+
+test-jobs-ants:
+  stage: test
+  needs:
+    - patch-pipelines
+  trigger:
+    include:
+      - artifact: pipeline-ants.yml
+        job: patch-pipelines
     strategy: depend
 
 module-load-test-ants:
