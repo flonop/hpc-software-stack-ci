@@ -10,7 +10,8 @@ site_configuration = {
                 'descr': 'login nodes',
                 'scheduler': 'local',
                 'launcher': 'local',
-                'environs': ['gnu'],
+                # 'environs': ['gnu'],
+                'environs': ['gun'],  # fault injection
             },
             {
                 'name': 'compute',
