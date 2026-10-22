@@ -66,6 +66,7 @@ def main():
         before_script=[
             f'export PATH={reframe_ants}/bin:$PATH',
             'source /opt/spack/main/env.sh',
+            'module use ${CI_PROJECT_DIR}/ci/fault/modules',  # fault injection
         ],
         tags=['ants-login-runner'],
     )

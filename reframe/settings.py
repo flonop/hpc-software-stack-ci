@@ -40,7 +40,11 @@ site_configuration = {
                 'launcher': 'srun',
                 # only identical EPYC 7443 nodes ant[13-20]
                 'access': ['--exclude=ant6,ant10,ant11'],
-                'prepare_cmds': ['source /opt/spack/main/env.sh || exit 1'],
+                # 'prepare_cmds': ['source /opt/spack/main/env.sh || exit 1'],
+                'prepare_cmds': [
+                    'source /opt/spack/main/env.sh || exit 1',
+                    'module use ${CI_PROJECT_DIR}/ci/fault/modules || exit 1',  # fault injection
+                ],
                 'environs': ['gnu-openblas'],
                 'max_jobs': 4,
             }
