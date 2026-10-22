@@ -1,7 +1,9 @@
 spack:
   specs:
-    - mpich@5.0.0
-    - osu-micro-benchmarks@7.5.2 ^mpich@5.0.0
+    # - mpich@5.0.0
+    - mpich@4.3.3  # fault injection
+    # - osu-micro-benchmarks@7.5.2 ^mpich@5.0.0
+    - osu-micro-benchmarks@7.5.2 ^mpich@4.3.3  # fault injection
     - hdf5@1.14.6
     - cmake@3.31.11
     - hwloc@2.13.0
