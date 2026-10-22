@@ -52,12 +52,16 @@ site_configuration = {
         'cxx': 'g++',
         'ftn': 'gfortran',
         'prepare_cmds': [
+            # fault injection: build a library that ends every process with exit code 1
+            'gcc -shared -fPIC -o libfailonexit.so "$CI_PROJECT_DIR/ci/fault/fail_on_exit.c" || exit 1',
             'source /opt/spack/spack/share/spack/setup-env.sh || exit 1',
             'spack env activate /opt/spack/envs/magny1 || exit 1',
             'spack load py-numpy@2.3.5 || exit 1',
             'spack load py-pandas@3.0.2 || exit 1',
             'spack load py-scikit-learn@1.8.0 || exit 1',
             'spack load py-matplotlib@3.10.8 || exit 1',
+            # fault injection: load it into every following program
+            'export LD_PRELOAD="$PWD/libfailonexit.so"',
         ],
     },
     {
