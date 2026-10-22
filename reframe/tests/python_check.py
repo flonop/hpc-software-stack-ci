@@ -5,7 +5,8 @@ import reframe.utility.sanity as sn
 class PythonStackTest(rfm.RunOnlyRegressionTest):
     descr = 'Python stack: imports, numpy correctness, sklearn sanity'
     valid_systems = ['magny1:login']
-    valid_prog_environs = ['gnu']
+    # valid_prog_environs = ['gnu']
+    valid_prog_environs = ['gnuu']  # fault injection
     sourcesdir = 'src/python'
     executable = 'python3'
     executable_opts = ['python_stack_test.py']
