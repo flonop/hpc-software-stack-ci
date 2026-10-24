@@ -49,7 +49,7 @@ test-jobs-magny1:
     include:
       - artifact: pipeline-magny1.yml
         job: patch-pipelines
-    strategy: depend
+    strategy: mirror
 
 test-jobs-ants:
   stage: test
@@ -59,7 +59,7 @@ test-jobs-ants:
     include:
       - artifact: pipeline-ants.yml
         job: patch-pipelines
-    strategy: depend
+    strategy: mirror
 
 module-load-test-ants:
   stage: test
