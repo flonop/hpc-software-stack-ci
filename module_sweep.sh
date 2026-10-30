@@ -8,7 +8,7 @@ PASS=0
 FAIL=0
 
 # discover and filter available modules
-MODULES=$(module -t avail 2>&1 | grep -v ':$' | grep -v '^\s*$' | sed -E 's/\s*<L>\s*$//')
+MODULES=$(module -t avail --all 2>&1 | grep -v ':$' | grep -v '^\s*$' | sed -E 's/\s*<[^>]*>\s*$//')
 
 for mod in $MODULES; do
     module purge
