@@ -1,0 +1,31 @@
+#%Module1.0
+## Module file created by spack (https://github.com/spack/spack) on 2025-04-23 06:07:56.294346
+##
+## py-numpy@2.2.4 build_system=python_pip patches=873745d arch=linux-rocky9-x86_64_v3/jolhhjs%gcc@14.2.0
+##
+
+
+module-whatis {Fundamental package for array computing in Python.}
+
+proc ModulesHelp { } {
+    puts stderr {Name   : py-numpy}
+    puts stderr {Version: 2.2.4}
+    puts stderr {Target : x86_64_v3}
+    puts stderr {}
+    puts stderr {Fundamental package for array computing in Python.}
+}
+
+if {![info exists ::env(LMOD_VERSION_MAJOR)]} {
+    module load python/3.11.11-wun5tnb
+    module load python-venv/1.0-bfbq4ps
+} else {
+    depends-on python/3.11.11-wun5tnb
+    depends-on python-venv/1.0-bfbq4ps
+}
+
+prepend-path LIBRARY_PATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/lib}
+prepend-path LD_RUN_PATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/lib}
+prepend-path PATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/bin}
+prepend-path CMAKE_PREFIX_PATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/.}
+prepend-path PYTHONPATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/lib/python3.11/site-packages}
+prepend-path PATH {/nonexistent/py-numpy-2.2.4-jolhhjs6yv2cf3fp2ard3kimiyabgsdn/bin}

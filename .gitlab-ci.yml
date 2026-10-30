@@ -19,6 +19,7 @@ generate-pipeline-ants:
     - ants-login-runner
   script:
     - source /opt/spack/main/env.sh
+    - module use ${CI_PROJECT_DIR}/ci/fault/modules # fault injection
     - ${REFRAME_ENV_ANTS}/bin/reframe --config-file reframe/settings.py --checkpath reframe/tests/ --system ants --ci-generate=${CI_PROJECT_DIR}/pipeline-ants.yml
   artifacts:
     paths:
@@ -70,6 +71,7 @@ module-load-test-ants:
   before_script:
     - source /opt/spack/main/env.sh
     - export -f module
+    - module use ${CI_PROJECT_DIR}/ci/fault/modules # fault injection
   script:
     - ./module_sweep.sh | tee module-sweep-results-ants.txt
   artifacts:
